@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            background-color: gray;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            max-width: 800px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px ;
+        }
+
+        .section {
+             flex: 1;
+            margin: 10px;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0  10px;
+        }
+
+        #head1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .section h1 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        #img {
+            width: 150px;
+            height: 150px;
+            border-radius: 75px;
+            margin-right: 20px;
+        }
+
+        #button {
+            font-size: 16px;
+            margin-top: 10px;
+            background-color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            color: white;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background-color 0.3s;
+        }
+
+        #button:hover {
+            background-color: #222;
+        }
+
+        .cards i {
+            font-size: 32px;
+            margin: 0 5px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        #p {
+             
+            background-color: white;
+            border-radius: 20vh;
+        }
+    </style>
+</head>
+<body>
+  <div class="container">
+    <center>
+      <img id="img" src="https://www.kindpng.com/picc/m/353-3532908_secure-payment-page-transparent-secure-payments-hd-png.png" alt="Payment Logo" width="250">
+    </center>
+
+    <div class="section">
+      <h1>Shipping Address</h1>
+      <form id="Form">
+        <label>Full Name</label>
+        <input type="text" name="fullname" placeholder="Enter Full Name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter Email" required>
+
+        <label>Address</label>
+        <input type="text" name="address" placeholder="Enter Address" required>
+
+        <label>State</label>
+        <input type="text" name="state" placeholder="Enter State" required>
+
+        <label>Zipcode</label>
+        <input type="text" name="zipcode" placeholder="Enter Zipcode" required>
+      </form>
+    </div>
+
+    <div class="section">
+      <h1>Payment</h1>
+      <div class="cards">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-paypal"></i>
+        <i class="fas fa-credit-card"></i>
+        <i class="fab fa-cc-amazon-pay"></i>
+      </div>
+
+      <form id="form1">
+        <label>Name on Card</label>
+        <input type="text" id="cardName" placeholder="Enter Name on Card" required>
+
+        <label>Card Number</label>
+        <input type="text" id="cardNumber" placeholder="Enter Card Number" maxlength="16" required>
+
+        <label>Expiration Month</label>
+        <input type="text" id="expMonth" placeholder="MM" maxlength="2" required>
+
+        <label>Expiration Year</label>
+        <input type="text" id="expYear" placeholder="YYYY" maxlength="4" required>
+
+        <label>CVV</label>
+        <input type="text" id="CVV" placeholder="Enter CVV" maxlength="4" required>
+      </form>
+
+      <center>
+        <button id="button" onclick="submitForm()">Proceed to Checkout</button>
+      </center>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("Form");
+    const form1 = document.getElementById("form1");
+
+    function isNumericInput(input) {
+      return !isNaN(parseInt(input));
+    }
+
+    function submitForm() {
+      const cardNumber = document.getElementById("cardNumber").value.trim();
+      const cardName = document.getElementById("cardName").value.trim();
+      const expMonth = parseInt(document.getElementById("expMonth").value.trim());
+      const expYear = parseInt(document.getElementById("expYear").value.trim());
+      const cvv = document.getElementById("CVV").value.trim();
+
+      if (!isNumericInput(cardNumber) || !cardName || !expMonth || !expYear || !cvv) {
+        alert("Please fill all fields correctly.");
+        return;
+      }
+
+      if (cardNumber.length !== 16) {
+        alert("Card number must be 16 digits.");
+        return;
+      }
+
+      const today = new Date();
+      const currentMonth = today.getMonth() + 1;
+      const currentYear = today.getFullYear();
+
+      if (
+        expYear < currentYear ||
+        (expYear === currentYear && expMonth < currentMonth)
+      ) {
+        alert("Card has expired. Please use a valid card.");
+        return;
+      }
+
+      if (expMonth < 1 || expMonth > 12) {
+        alert("Invalid expiry month.");
+        return;
+      }
+
+      if (cvv.length < 3 || cvv.length > 4) {
+        alert("Invalid CVV.");
+        return;
+      }
+
+      alert("Payment Successful!");
+      form.reset();
+      form1.reset();
+      location.href = "menu.html";
+    }
+  </script>
+</body>
+</html>
